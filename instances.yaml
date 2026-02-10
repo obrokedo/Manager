@@ -1,0 +1,26 @@
+- instanceName: web-01
+  startingPort: 8080
+  buildName: build-2026-02-01
+  installData: C:\\servers\\web-01
+  status: running
+  services:
+    - type: web
+      name: nginx
+      port: 80
+      status: running
+      buildName: nginx-1.26.2
+    - type: worker
+      name: jobs
+      status: running
+      buildName: jobs-2026.02.01
+- instanceName: api-02
+  startingPort: 9090
+  buildName: build-2026-02-01
+  installData: C:\\servers\\api-02
+  status: stopped
+  services:
+    - type: api
+      name: gateway
+      port: 9090
+      status: stopped
+      buildName: api-2.0.4

@@ -1,0 +1,117 @@
+{
+  "name": "manager-instances",
+  "displayName": "Manager Instances",
+  "description": "List server instances from instances.yaml",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:instancesView",
+    "onCommand:instances.refresh"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "instancesContainer",
+          "title": "Instances",
+          "icon": "media/instances.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Manager Instances",
+      "properties": {
+        "instances.remoteHost": {
+          "type": "string",
+          "default": "",
+          "description": "Optional SSH host (IP or hostname). When set, instances.yaml is read from the remote user's home directory."
+        },
+        "instances.remoteUser": {
+          "type": "string",
+          "default": "",
+          "description": "SSH username for the remote host."
+        },
+        "instances.remoteKeyPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the SSH private key file for the remote host."
+        }
+      }
+    },
+    "views": {
+      "instancesContainer": [
+        {
+          "id": "instancesView",
+          "name": "Server Instances"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "instances.refresh",
+        "title": "Refresh Server Instances"
+      },
+      {
+        "command": "instances.start",
+        "title": "Start Server Instance"
+      },
+      {
+        "command": "instances.stop",
+        "title": "Stop Server Instance"
+      },
+      {
+        "command": "instances.restart",
+        "title": "Restart Server Instance"
+      },
+      {
+        "command": "instances.upgrade",
+        "title": "Upgrade Server Instance"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "instances.start",
+          "when": "view == instancesView && viewItem == instance",
+          "group": "inline"
+        },
+        {
+          "command": "instances.stop",
+          "when": "view == instancesView && viewItem == instance",
+          "group": "inline"
+        },
+        {
+          "command": "instances.restart",
+          "when": "view == instancesView && viewItem == instance",
+          "group": "inline"
+        },
+        {
+          "command": "instances.upgrade",
+          "when": "view == instancesView && viewItem == instance",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "ssh2": "^1.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.90.0",
+    "@types/ssh2": "^1.15.0",
+    "typescript": "^5.4.5"
+  }
+}
